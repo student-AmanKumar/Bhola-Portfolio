@@ -1092,6 +1092,76 @@ footer strong {
   transition: transform 0.9s cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
 }
+/* add linktree */
+/* LINKTREE SOCIAL ICON */
+.social-icons .linktree-social,
+.detail-socials .linktree-detail {
+  transition:
+    transform .45s cubic-bezier(.22, 1, .36, 1),
+    background .4s ease,
+    color .4s ease,
+    box-shadow .4s ease;
+}
+
+.social-icons .linktree-social:hover {
+  background: #734425;
+  color: #fff;
+  transform: translateY(-6px) rotate(-8deg) scale(1.08);
+  box-shadow: 0 10px 24px rgba(115, 68, 37, .2);
+}
+
+/* DETAIL PAGE LINKTREE */
+.detail-socials .linktree-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.detail-socials .linktree-detail:hover {
+  background: #734425;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(115, 68, 37, .18);
+}
+/* LINKTREE - MOBILE NAV */
+.nav-linktree {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-linktree img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  display: block;
+  animation: linktreeBlink 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(115, 68, 37, .22));
+}
+
+@keyframes linktreeBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .55;
+    transform: scale(.88);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-linktree {
+    display: inline-flex;
+  }
+}
 </style>
 </head>
 
@@ -1107,6 +1177,14 @@ footer strong {
   <button class="menu-btn" id="openMenu" aria-label="Open menu">
     <i class="fa-solid fa-bars"></i>
   </button>
+  <a href="YOUR_LINKTREE_URL"
+   class="nav-linktree"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Visit Linktree">
+  <img src="imgs/linktree.png" alt="Linktree">
+</a>
+
 </nav>
 
 <!-- HERO -->
@@ -1415,6 +1493,13 @@ footer strong {
     <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
       <i class="fa-brands fa-facebook-f"></i>
     </a>
+    <a href="YOUR_LINKTREE_URL"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Linktree"
+   class="linktree-social">
+  <i class="fa-solid fa-link"></i>
+</a>
   </div>
 </section>
 
@@ -1560,6 +1645,14 @@ const pages = {
       <a href="https://www.facebook.com/" target="_blank" rel="noopener">
         <i class="fa-brands fa-facebook-f"></i> Facebook
       </a>
+      <a href="YOUR_LINKTREE_URL"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="linktree-detail">
+  <i class="fa-solid fa-link"></i>
+  <span>LINKTREE</span>
+  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
     </div>
   `,
 

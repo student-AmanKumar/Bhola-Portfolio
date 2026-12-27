@@ -1308,6 +1308,21 @@ footer strong {
     filter: blur(0);
   }
 }
+.social-icons a .social-logo-img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Mobile size */
+@media (max-width: 768px) {
+  .social-icons a .social-logo-img {
+    width: 25px;
+    height: 25px;
+  }
+}
 </style>
 </head>
 
@@ -1666,13 +1681,16 @@ footer strong {
     <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
       <i class="fa-brands fa-facebook-f"></i>
     </a>
-    <a href="YOUR_LINKTREE_URL"
+    <a href="https://linktr.ee/BholaSocialAccounts"
    target="_blank"
    rel="noopener noreferrer"
    aria-label="Linktree"
    class="linktree-social">
-  <i class="fa-solid fa-link"></i>
+  <img src="imgs/linkedinn-removebg-preview (1) copy.png"
+       alt="Linktree Logo"
+       class="social-logo-img">
 </a>
+
   </div>
 </section>
 

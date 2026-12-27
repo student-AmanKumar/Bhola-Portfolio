@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --cream:#F8F1E7;
@@ -1267,6 +1267,47 @@ footer strong {
     transform: scale(.92) !important;
   }
 }
+/* UPDATE LOGO  */
+.brand .hindi-welcome {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  color: #734425;
+  line-height: 1.2;
+  overflow: hidden;
+  margin: 0;
+}
+
+#welcomeWord {
+  display: inline-block;
+}
+
+.brand .hindi-welcome span {
+  display: inline-block;
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.brand .hindi-welcome span.word-out {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.brand .hindi-welcome span.word-in {
+  animation: hindiWordIn .5s ease both;
+}
+
+@keyframes hindiWordIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
 </style>
 </head>
 
@@ -1278,6 +1319,12 @@ footer strong {
     <h2>Welcome</h2>
     <span>DIGITAL CREATOR</span>
   </a> -->
+  <a href="#" class="brand">
+  <h2 class="hindi-welcome">
+    <span id="welcomeWord">स्वागत है</span>
+  </h2>
+  <span>DIGITAL CREATOR</span>
+</a>
 
   <a href="https://linktr.ee/BholaSocialAccounts"
    class="nav-linktree"
@@ -1371,7 +1418,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Moments</strong> -->
-          <span>RECENT REEL</span>
+          <span>VIRAL REEL</span>
         </span>
       </a>
 
@@ -1391,7 +1438,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Stories</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
 
@@ -1411,7 +1458,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Creation</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
 
@@ -1431,7 +1478,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Memories</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
 
@@ -1451,7 +1498,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
 
@@ -1471,7 +1518,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
       <!-- REEL 07 -->
@@ -1490,7 +1537,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
       <!-- REEL 08 -->
@@ -1509,7 +1556,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
       <!-- REEL 09 -->
@@ -1528,7 +1575,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
       <!-- REEL 10 -->
@@ -1547,7 +1594,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
       <!-- REEL 11 -->
@@ -1566,7 +1613,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
       <!-- reel 12 -->
@@ -1585,7 +1632,7 @@ footer strong {
 
         <span class="reel-caption">
           <!-- <strong>Highlights</strong> -->
-          <span>RECENT REEL</span>
+  <span>VIRAL REEL</span>
         </span>
       </a>
 
@@ -2157,6 +2204,41 @@ document.addEventListener("keydown", function(e) {
     e.preventDefault();
   }
 });
+</script>
+<script> 
+  /* HINDI WELCOME WORD ROTATION */
+const welcomeWord = document.getElementById("welcomeWord");
+
+if (welcomeWord) {
+  const hindiWords = [
+   "जय भारत",
+    "जय जवान",
+    "जय किसान",
+    "जय समाजवाद",
+      "जय अखिलेश",
+   
+   
+  ];
+
+  let wordIndex = 0;
+
+  setInterval(() => {
+    welcomeWord.classList.add("word-out");
+
+    setTimeout(() => {
+      wordIndex = (wordIndex + 1) % hindiWords.length;
+      welcomeWord.textContent = hindiWords[wordIndex];
+
+      welcomeWord.classList.remove("word-out");
+      welcomeWord.classList.remove("word-in");
+
+      void welcomeWord.offsetWidth;
+
+      welcomeWord.classList.add("word-in");
+    }, 350);
+
+  }, 2200);
+}
 </script>
 
 </body>

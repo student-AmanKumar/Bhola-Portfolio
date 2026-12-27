@@ -1,0 +1,1905 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F1E7">
+
+<title>Aman Kumar | Web Developer & Digital Creator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#F8F1E7;
+  --brown:#734425;
+  --gold:#B89456;
+  --dark:#332116;
+  --muted:#88786a;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+}
+
+body.locked { overflow:hidden; }
+
+button,a { font:inherit; }
+button { cursor:pointer; }
+a { text-decoration:none; color:inherit; }
+
+/* NAV */
+
+.navbar {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  padding:23px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:20;
+}
+
+.brand h2 {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--brown);
+  font-size:31px;
+  line-height:.9;
+  letter-spacing:2px;
+}
+
+.brand span {
+  font-size:9px;
+  letter-spacing:3px;
+  font-weight:800;
+  color:var(--gold);
+}
+
+.menu-btn {
+  height:48px;
+  width:48px;
+  border-radius:50%;
+  border:1px solid rgba(115,68,37,.4);
+  background:transparent;
+  color:var(--brown);
+  font-size:17px;
+  transition:.4s;
+}
+
+.menu-btn:hover {
+  background:var(--brown);
+  color:var(--cream);
+  transform:rotate(90deg);
+}
+
+/* HERO */
+
+.hero {
+  min-height:100svh;
+  padding:125px 8% 75px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:40px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+/* 
+.hero::after {
+  content:"AMAN";
+  position:absolute;
+  left:1%;
+  bottom:-75px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(180px,30vw,410px);
+  font-weight:700;
+  color:rgba(115,68,37,.035);
+  pointer-events:none;
+  white-space:nowrap;
+} */
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(248,241,231,0) 45%,
+      rgba(248,241,231,.45) 70%,
+      #f8f1e7 100%
+    ),
+    linear-gradient(135deg, rgba(248,241,231,.96), rgba(237,229,216,.88));
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:cover;
+  opacity:1;
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  animation:enterLeft 1s both;
+}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  font-weight:800;
+}
+
+.eyebrow::before {
+  content:"";
+  width:30px;
+  height:1px;
+  background:var(--brown);
+}
+.eyebrow::after {
+  content:"";
+  width:30px;
+  height:1px;
+  background:var(--brown);
+}
+
+.hero h1 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(42px,6vw,72px);
+  font-weight:900;
+  line-height:.95;
+  letter-spacing:-2.5px;
+  color:var(--brown);
+  text-transform:uppercase;
+  margin:30px 0;
+}
+
+.hero h1 em {
+  display:block;
+  font-style:normal;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.hero-description {
+  max-width:420px;
+  font-size:13px;
+  line-height:2;
+  color:var(--muted);
+  margin-bottom:28px;
+}
+
+.actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.primary-btn {
+  border:1px solid var(--brown);
+  background:var(--brown);
+  color:white;
+  border-radius:40px;
+  padding:15px 22px;
+  display:inline-flex;
+  gap:13px;
+  align-items:center;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.35s;
+}
+
+.primary-btn:hover {
+  background:transparent;
+  color:var(--brown);
+  transform:translateY(-3px);
+}
+
+.circle-link {
+  width:48px;
+  height:48px;
+  border:1px solid rgba(115,68,37,.35);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--brown);
+  transition:.3s;
+}
+
+.circle-link:hover {
+  background:var(--brown);
+  color:white;
+  transform:translateY(-3px);
+}
+
+/* PROFILE */
+
+.hero-visual {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  animation:enterRight 1.1s both;
+}
+
+.profile-ring {
+  width:min(390px,34vw);
+  aspect-ratio:1;
+  border:1px solid rgba(184,148,86,.6);
+  border-radius:50%;
+  padding:13px;
+  position:relative;
+}
+
+.profile-ring::before {
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border:1px dashed rgba(184,148,86,.55);
+  border-radius:50%;
+  animation:spin 35s linear infinite;
+}
+
+.profile-photo {
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border-radius:50%;
+  background:#e9daca;
+}
+
+.profile-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.profile-tag {
+  position:absolute;
+  right:-15px;
+  bottom:10%;
+  padding:14px 19px;
+  border:1px solid var(--gold);
+  background:var(--cream);
+  color:var(--brown);
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:800;
+  border-radius:40px;
+}
+
+/* SOCIAL BAR */
+
+.social-bar {
+  padding:24px 8%;
+  border-top:1px solid rgba(115,68,37,.15);
+  border-bottom:1px solid rgba(115,68,37,.15);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.social-bar p {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+
+.social-icons {
+  display:flex;
+  gap:12px;
+}
+
+.social-icons a {
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(115,68,37,.3);
+  border-radius:50%;
+  color:var(--brown);
+  transition:.3s;
+}
+
+.social-icons a:hover {
+  background:var(--brown);
+  color:white;
+  transform:translateY(-4px);
+}
+
+/* REELS */
+
+.reels-section {
+  padding:75px 8% 120px;
+  overflow:hidden;
+}
+
+.reels-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+  margin-bottom:50px;
+}
+
+.reels-heading h2 {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--brown);
+  font-size:clamp(55px,8vw,100px);
+  line-height:.85;
+  font-weight:600;
+  margin-top:17px;
+}
+
+.reels-heading h2 em { color:var(--gold); }
+
+.reels-heading p {
+  max-width:210px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+  text-align:right;
+}
+
+/* REELS VIEWPORT */
+
+.reels-viewport {
+  width:100%;
+  max-width:1000px;
+  margin:auto;
+  overflow:hidden;
+  position:relative;
+  touch-action:pan-y;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.reels-viewport.dragging {
+  cursor:grabbing;
+}
+
+/* REELS TRACK */
+
+.reels-grid {
+  display:flex;
+  align-items:center;
+  width:100%;
+  max-width:none;
+  margin:0;
+  gap:0;
+  padding:25px 0 35px;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+  will-change:transform;
+}
+
+/* REEL CARDS */
+
+.reel-item {
+  position:relative;
+  flex:0 0 33.333333%;
+  min-width:0;
+  aspect-ratio:.73;
+  overflow:hidden;
+  border-radius:18px;
+  clip-path:inset(0 round 18px);
+  background:#e8d8c7;
+  border:7px solid var(--cream);
+  box-shadow:0 15px 35px rgba(51,33,22,.13);
+  cursor:pointer;
+  transition:
+    transform .6s cubic-bezier(.2,.8,.2,1),
+    box-shadow .4s;
+  -webkit-user-drag:none;
+}
+
+.reel-item:nth-child(3n+1) {
+  transform:rotate(-7deg) translate(22px,18px);
+  z-index:1;
+}
+
+.reel-item:nth-child(3n+2) {
+  transform:rotate(2deg) scale(1.09);
+  z-index:3;
+}
+
+.reel-item:nth-child(3n) {
+  transform:rotate(7deg) translate(-22px,18px);
+  z-index:2;
+}
+
+.reel-item:hover {
+  transform:rotate(0deg) scale(1.13) translateY(-12px);
+  z-index:10;
+  box-shadow:0 25px 55px rgba(51,33,22,.22);
+}
+
+.reel-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:18px;
+  transition:transform .8s;
+  pointer-events:none;
+}
+
+.reel-item:hover img { transform:scale(1.08); }
+
+.reel-item::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(30,18,10,.72),
+    transparent 55%
+  );
+  pointer-events:none;
+}
+
+.reel-number {
+  position:absolute;
+  top:15px;
+  left:15px;
+  z-index:2;
+  color:white;
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+}
+
+.reel-play {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  border:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(5px);
+  z-index:2;
+  transition:.3s;
+}
+
+.reel-item:hover .reel-play {
+  background:white;
+  color:var(--brown);
+  transform:translate(-50%,-50%) scale(1.15);
+}
+
+.reel-caption {
+  position:absolute;
+  left:17px;
+  bottom:17px;
+  z-index:2;
+  color:white;
+}
+
+.reel-caption strong {
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+  font-weight:600;
+}
+
+.reel-caption span {
+  font-size:8px;
+  letter-spacing:2px;
+  opacity:.8;
+}
+
+.reels-bottom {
+  text-align:center;
+  margin-top:35px;
+}
+
+.reels-bottom p {
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:1px;
+  margin-bottom:17px;
+}
+
+/* MENU */
+
+.menu-overlay {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:rgba(248,241,231,.12);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .4s,visibility .4s;
+}
+
+.menu-overlay.active {
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.menu-circle {
+  width:min(650px,90vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid rgba(115,68,37,.4);
+  background:rgba(248,241,231,.82);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:45px;
+  position:relative;
+  transform:scale(.2);
+  opacity:0;
+  transition:
+    transform .75s cubic-bezier(.16,1,.3,1),
+    opacity .4s ease;
+}
+
+.menu-overlay.active .menu-circle {
+  transform:scale(1);
+  opacity:1;
+}
+
+.menu-top {
+  position:absolute;
+  top:12%;
+  left:14%;
+  right:14%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.menu-logo {
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--gold);
+  background:var(--cream);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px;
+  flex-shrink:0;
+}
+
+.menu-logo img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.close-menu {
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  border:1px solid rgba(115,68,37,.45);
+  background:transparent;
+  color:var(--brown);
+  font-size:17px;
+  transition:.35s;
+}
+
+.close-menu:hover {
+  background:var(--brown);
+  color:var(--cream);
+  transform:rotate(90deg);
+}
+
+.menu-label {
+  color:rgb(110, 107, 107);
+  font-size:9px;
+  letter-spacing:4px;
+  font-weight:800;
+  margin-bottom:20px;
+  text-align:center;
+}
+
+.menu-list {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:11px;
+}
+
+.menu-list button {
+  position:relative;
+  min-width:175px;
+  padding:12px 38px 12px 25px;
+  border:1px solid rgba(184,148,86,.55);
+  border-radius:50px;
+  background:linear-gradient(110deg,#734425,#8b5b3b);
+  color:#F8F1E7;
+  font-family:'Manrope',sans-serif;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  box-shadow:0 5px 16px rgba(51,33,22,.12);
+  opacity:0;
+  transition:
+    opacity 1.2s ease,
+    transform 1.5s cubic-bezier(.16,1,.3,1),
+    background .35s ease,
+    box-shadow .35s ease;
+}
+
+.menu-list button::after {
+  content:"↗";
+  position:absolute;
+  right:17px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#D9BD83;
+  font-size:14px;
+  transition:.35s ease;
+}
+
+.menu-list button:nth-child(even) {
+  background:var(--brown);
+  color:white;
+  border-color:rgba(115,68,37,.3);
+}
+
+.menu-list button:nth-child(even)::after {
+  color:var(--brown);
+}
+
+.menu-list button:hover {
+  background:var(--dark);
+  border-color:var(--gold);
+  color:var(--cream);
+  transform:translateX(7px);
+  box-shadow:0 8px 22px rgba(51,33,22,.22);
+}
+
+.menu-list button:hover::after {
+  right:12px;
+  color:var(--cream);
+}
+
+.menu-list button:nth-child(even):hover {
+  background:var(--brown);
+  color:var(--cream);
+  border-color:var(--gold);
+}
+
+.menu-list button:nth-child(even):hover::after {
+  color:var(--cream);
+}
+
+.menu-list button:active {
+  transform:scale(.96);
+}
+
+.menu-list button:nth-child(odd) {
+  transform:translateX(-120px);
+}
+
+.menu-list button:nth-child(even) {
+  transform:translateX(120px);
+}
+
+.menu-overlay.active .menu-list button {
+  opacity:1;
+  transform:translateX(0);
+}
+
+.menu-overlay.active .menu-list button:nth-child(1) { transition-delay:.25s; }
+.menu-overlay.active .menu-list button:nth-child(2) { transition-delay:.55s; }
+.menu-overlay.active .menu-list button:nth-child(3) { transition-delay:.85s; }
+.menu-overlay.active .menu-list button:nth-child(4) { transition-delay:1.15s; }
+.menu-overlay.active .menu-list button:nth-child(5) { transition-delay:1.45s; }
+.menu-overlay.active .menu-list button:nth-child(6) { transition-delay:1.75s; }
+
+.menu-overlay:not(.active) .menu-list button {
+  transition-delay:0s;
+}
+
+/* DETAIL PAGE */
+
+.detail-overlay {
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:var(--cream);
+  padding:30px 8%;
+  overflow-y:auto;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(30px);
+  transition:.45s;
+}
+
+.detail-overlay.active {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.detail-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:85px;
+}
+
+.detail-logo {
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  overflow:hidden;
+  padding:3px;
+  border:2px solid var(#734425);
+  background:#734425;
+  flex-shrink:0;
+}
+
+.detail-logo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+}
+
+.detail-close {
+  width:47px;
+  height:47px;
+  border-radius:50%;
+  border:1px solid rgba(115,68,37,.4);
+  background:transparent;
+  color:var(--brown);
+  font-size:18px;
+}
+
+.detail-content {
+  max-width:900px;
+  margin:auto;
+  padding-bottom:70px;
+}
+
+.detail-content small {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  font-weight:800;
+}
+
+.detail-content h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(70px,11vw,135px);
+  color:var(--brown);
+  line-height:.82;
+  font-weight:600;
+  margin:25px 0 35px;
+}
+
+.detail-content h2 em { color:var(--gold); }
+
+.detail-content p {
+  max-width:630px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2.1;
+  margin-bottom:20px;
+}
+
+.detail-socials {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.detail-socials a {
+  border:1px solid rgba(115,68,37,.35);
+  color:var(--brown);
+  border-radius:40px;
+  padding:14px 20px;
+  font-size:11px;
+  font-weight:800;
+  transition:.3s;
+}
+
+.detail-socials a:hover {
+  background:var(--brown);
+  color:white;
+}
+
+/* FOOTER */
+
+footer {
+  padding:32px 8%;
+  border-top:1px solid rgba(115,68,37,.15);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+footer strong {
+  color:var(--brown);
+  letter-spacing:2px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(45px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ENTRANCE */
+
+@keyframes enterLeft {
+  from {opacity:0;transform:translateX(-45px);}
+  to {opacity:1;transform:translateX(0);}
+}
+
+@keyframes enterRight {
+  from {opacity:0;transform:translateX(45px);}
+  to {opacity:1;transform:translateX(0);}
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg);}
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+  .navbar { padding:19px 6%; }
+
+  .hero {
+    padding:110px 7% 65px;
+    grid-template-columns:1fr;
+    gap:45px;
+    text-align:center;
+  }
+
+  .hero-visual { order:1; }
+  .hero-content { order:2; }
+
+ .profile-ring {
+  width: min(68vw, 280px);
+  padding: 8px;
+}
+
+  .profile-tag {
+    right:-8px;
+    bottom:7%;
+    font-size:8px;
+    padding:12px 14px;
+  }
+
+  .eyebrow { justify-content:center; }
+
+  .hero h1 {
+    font-size:clamp(38px,11vw,52px);
+    letter-spacing:-1.8px;
+    line-height:.98;
+  }
+
+  .hero-description {
+    font-size:12px;
+    margin:0 auto 25px;
+  }
+
+  .actions { justify-content:center; }
+
+  .social-bar {
+    flex-direction:column;
+    gap:17px;
+    text-align:center;
+    padding:23px 6%;
+  }
+
+  .intro { padding:85px 7% 65px; }
+  .intro h2 { font-size:55px; }
+  .intro p { font-size:12px; }
+
+  .reels-section {
+    padding:65px 5% 90px;
+  }
+
+  .reels-heading {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:15px;
+    margin-bottom:30px;
+  }
+
+  .reels-heading h2 { font-size:68px; }
+
+  .reels-heading p {
+    text-align:left;
+    max-width:270px;
+  }
+
+  .reels-viewport {
+    width:100%;
+    overflow:hidden;
+  }
+
+  .reels-grid {
+    padding:25px 0;
+  }
+
+  .reel-item {
+    flex:0 0 33.333333%;
+    border-width:4px;
+  }
+
+  .reel-item:nth-child(3n+1) {
+    transform:rotate(-8deg) translate(13px,13px);
+  }
+
+  .reel-item:nth-child(3n+2) {
+    transform:rotate(1deg) scale(1.08);
+  }
+
+  .reel-item:nth-child(3n) {
+    transform:rotate(8deg) translate(-13px,13px);
+  }
+
+  .reel-item:hover {
+    transform:rotate(0) scale(1.05) translateY(-5px);
+  }
+
+  .reel-number {
+    top:7px;
+    left:8px;
+    font-size:17px;
+  }
+
+  .reel-play {
+    width:34px;
+    height:34px;
+    font-size:11px;
+  }
+
+  .reel-caption {
+    left:8px;
+    bottom:9px;
+  }
+
+  .reel-caption strong { font-size:15px; }
+  .reel-caption span { font-size:6px;letter-spacing:1px; }
+
+  .reels-bottom { margin-top:22px; }
+
+  .menu-overlay { padding:30px 8%; }
+
+  .menu-top {
+    top:13%;
+    left:12%;
+    right:12%;
+  }
+
+  .menu-logo {
+    width:48px;
+    height:48px;
+  }
+
+  .menu-label {
+    font-size:8px;
+    letter-spacing:3px;
+    margin-bottom:16px;
+  }
+
+  .menu-list { gap:9px; }
+
+  .menu-list button {
+    min-width:155px;
+    padding:10px 32px 10px 20px;
+    font-size:9px;
+  }
+
+  .close-menu {
+    width:38px;
+    height:38px;
+  }
+
+  .detail-overlay { padding:25px 7%; }
+  .detail-top { margin-bottom:85px; }
+
+  .detail-logo {
+    width:44px;
+    height:44px;
+  }
+
+  .detail-content h2 {
+    font-size:clamp(67px,17vw,100px);
+  }
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+    padding:28px 6%;
+  }
+}
+
+@media(max-width:360px) {
+  .reel-caption strong { font-size:12px; }
+  .reel-play { width:29px;height:29px; }
+  .reels-heading h2 { font-size:58px; }
+}
+
+@media(max-width:600px) {
+  .menu-circle {
+    width:min(92vw,430px);
+    padding:25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+.reels-grid {
+  transition: transform 0.9s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.reels-grid {
+  transition: transform 0.9s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+/* add linktree */
+/* LINKTREE SOCIAL ICON */
+.social-icons .linktree-social,
+.detail-socials .linktree-detail {
+  transition:
+    transform .45s cubic-bezier(.22, 1, .36, 1),
+    background .4s ease,
+    color .4s ease,
+    box-shadow .4s ease;
+}
+
+.social-icons .linktree-social:hover {
+  background: #734425;
+  color: #fff;
+  /* transform: translateY(-6px) rotate(-8deg) scale(1.08); */
+  box-shadow: 0 10px 24px rgba(115, 68, 37, .2);
+}
+
+/* DETAIL PAGE LINKTREE */
+.detail-socials .linktree-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.detail-socials .linktree-detail:hover {
+  background: #734425;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(115, 68, 37, .18);
+}
+/* LINKTREE - MOBILE NAV */
+.nav-linktree {
+  display: none;
+  width: 45px;
+  height: 45px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-linktree img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  animation: linktreeBlink 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(115, 68, 37, .22));
+}
+
+@keyframes linktreeBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .55;
+    transform: scale(.88);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-linktree {
+    display: inline-flex;
+  }
+}
+/* =================================
+   SOCIAL ICONS - ORIGINAL BRAND COLORS
+================================= */
+
+/* Instagram */
+.social-icons a:has(.fa-instagram) {
+  color: #E1306C !important;
+  border-color: #E1306C !important;
+}
+
+/* YouTube */
+.social-icons a:has(.fa-youtube) {
+  color: #FF0000 !important;
+  border-color: #FF0000 !important;
+}
+
+/* Facebook */
+.social-icons a:has(.fa-facebook-f) {
+  color: #1877F2 !important;
+  border-color: #1877F2 !important;
+}
+
+/* Linktree */
+/* .social-icons a.linktree-social {
+  color: #43E660 !important;
+  border-color: #43E660 !important;
+} */
+
+/* Brand hover backgrounds */
+.social-icons a:has(.fa-instagram):hover {
+  background: linear-gradient(45deg,#FCAF45,#F77737,#E1306C,#833AB4) !important;
+  color: white !important;
+}
+
+.social-icons a:has(.fa-youtube):hover {
+  background: #FF0000 !important;
+  color: white !important;
+}
+
+.social-icons a:has(.fa-facebook-f):hover {
+  background: #1877F2 !important;
+  color: white !important;
+}
+
+.social-icons a.linktree-social:hover {
+  /* background: #43E660 !important; */
+  color: #102D17 !important;
+}
+
+/* Smooth animation */
+.social-icons a {
+  transition: all .35s ease !important;
+}
+@media (max-width: 768px) {
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .social-icons a {
+    width: 46px !important;
+    height: 46px !important;
+    border: 1px solid transparent !important;
+    border-radius: 50% !important;
+    display: grid !important;
+    place-items: center !important;
+    font-size: 20px !important;
+    box-shadow: 0 5px 14px rgba(51,33,22,.10) !important;
+    transition: .3s ease !important;
+  }
+
+  /* Instagram */
+  .social-icons a:has(.fa-instagram) {
+    color: #E1306C !important;
+    background: #FCE4EC !important;
+    border-color: #F8BBD0 !important;
+  }
+
+  /* YouTube */
+  .social-icons a:has(.fa-youtube) {
+    color: #FF0000 !important;
+    background: #FDE8E8 !important;
+    border-color: #FFCCCC !important;
+  }
+
+  /* Facebook */
+  .social-icons a:has(.fa-facebook-f) {
+    color: #1877F2 !important;
+    background: #E7F0FF !important;
+    border-color: #C5DCFF !important;
+  }
+
+  /* Linktree */
+  .social-icons a.linktree-social {
+    /* color: #20B94B !important; */
+background: #E8D5C3 !important;
+border-color: #D8BDA6 !important;
+  }
+
+
+  .social-icons a:active {
+    transform: scale(.92) !important;
+  }
+}
+/* UPDATE LOGO  */
+.brand .hindi-welcome {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  color: #734425;
+  line-height: 1.2;
+  overflow: hidden;
+  margin: 0;
+}
+
+#welcomeWord {
+  display: inline-block;
+}
+
+.brand .hindi-welcome span {
+  display: inline-block;
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.brand .hindi-welcome span.word-out {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.brand .hindi-welcome span.word-in {
+  animation: hindiWordIn .5s ease both;
+}
+
+@keyframes hindiWordIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.social-icons a .social-logo-img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Mobile size */
+@media (max-width: 768px) {
+  .social-icons a .social-logo-img {
+    width: 25px;
+    height: 25px;
+  }
+}
+.social-icons a .social-logo-img {
+  width: 100%;
+  height: 100%;
+  max-width: 46px;
+  max-height: 46px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border-radius: 50%;
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .social-icons a .social-logo-img {
+    max-width: 46px;
+    max-height: 46px;
+    padding: 5px;
+  }
+}
+/* CYCLE RIGHT TO LEFT ENTRY */
+@keyframes cycleRideIn {
+  0% {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.nav-linktree {
+  animation: cycleRideIn 4.5s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <!-- <a href="#" class="brand">
+    <h2>Welcome</h2>
+    <span>DIGITAL CREATOR</span>
+  </a> -->
+  
+
+  <a href="#" class="brand">
+  <h2 class="hindi-welcome">
+    <span id="welcomeWord" style="color:#734425">AMAN.</span>
+  </h2>
+  <!-- <span>DIGITAL CREATOR</span> -->
+</a>
+  <button class="menu-btn" id="openMenu" aria-label="Open menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">DIGITAL CREATOR · IDEAS · EXPERIMENTS</div>
+    <h1>AMAN <em>KUMAR.</em></h1>
+    <p class="hero-description">
+      Hi, I’m Aman Kumar. Welcome to my digital space — a place for creative ideas,
+      web experiments, personal projects and things I love building.
+      I enjoy exploring technology and turning imagination into interactive experiences.
+    </p>
+    <div class="actions">
+      <button class="primary-btn" onclick="openDetail('about')">EXPLORE MY WORLD <i class="fa-solid fa-arrow-right"></i></button>
+      <a class="circle-link" href="https://www.linkedin.com/in/aman-kumar-462a21316/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="profile-ring">
+      <div class="profile-photo">
+        <img src="imgs/aman-profile.png" alt="Aman Kumar" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:grid;place-items:center;color:#734425;font:700 42px Manrope,sans-serif&quot;>AK</div>'">
+      </div>
+    </div>
+    <span class="profile-tag">CREATOR · BUILDER</span>
+  </div>
+</section>
+
+<!-- SELECTED PROJECTS -->
+<section class="reels-section">
+  <div class="reels-heading reveal">
+    <div>
+      <div class="eyebrow" style="margin-left:40px;">A LITTLE PIECE OF MY WORLD</div>
+      <h2>MY DIGITAL <em>CREATIONS.</em></h2>
+    </div>
+    <p style="margin-left:41px;">Little ideas, personal projects and digital experiments made with curiosity and creativity.</p>
+  </div>
+  <div class="reels-viewport reveal" id="reelsViewport">
+    <div class="reels-grid" id="reelsTrack">
+      <a class="reel-item" href="https://student-amankumar.github.io/Mera-Gaon/" target="_blank" rel="noopener" aria-label="Open Mera Gaon project">
+        <img src="imgs/proj1.png" alt="Mera Gaon project preview">
+        <span class="reel-play"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        <span class="reel-caption"><strong>Mera Gaon</strong><span>DIGITAL VILLAGE PORTAL</span></span>
+      </a>
+      <a class="reel-item" href="https://student-amankumar.github.io/aman-digital-space/" target="_blank" rel="noopener" aria-label="Open Aman Digital Space">
+        <img src="imgs/proj2.png" alt="Aman Digital Space project preview">
+        <span class="reel-play"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        <span class="reel-caption"><strong>Digital Space</strong><span>PERSONAL WEB PROJECT</span></span>
+      </a>
+      <a class="reel-item" href="https://student-amankumar.github.io/CodeAlpha_Tasks/" target="_blank" rel="noopener" aria-label="Open CodeAlpha projects">
+        <div style="position:absolute;inset:0;background:linear-gradient(145deg,#e8d8c7,#b89456);display:grid;place-items:center;color:#734425;font:800 clamp(24px,4vw,42px) Manrope,sans-serif;letter-spacing:-2px;">CODEALPHA</div>
+        <span class="reel-play"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        <span class="reel-caption"><strong>Internship Work</strong><span>FRONTEND PROJECTS</span></span>
+      </a>
+    </div>
+  </div>
+  <div class="reels-bottom reveal">
+    <p>CREATE • EXPLORE • REPEAT</p>
+    <a class="primary-btn" href="https://github.com/student-AmanKumar" target="_blank" rel="noopener">MORE ON GITHUB <i class="fa-brands fa-github"></i></a>
+  </div>
+</section>
+
+<!-- SOCIAL BAR -->
+<section class="social-bar">
+  <p>FIND ME AROUND THE DIGITAL WORLD</p>
+  <div class="social-icons">
+    <a href="https://www.linkedin.com/in/aman-kumar-462a21316/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://github.com/student-AmanKumar" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="https://codepen.io/ydvaman" target="_blank" rel="noopener" aria-label="CodePen"><i class="fa-brands fa-codepen"></i></a>
+    <a href="https://student-amankumar.github.io/aman-digital-space/" target="_blank" rel="noopener" aria-label="Portfolio"><i class="fa-solid fa-globe"></i></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>AMAN KUMAR</strong>
+  <span>DIGITAL CREATOR · MADE WITH CURIOSITY © 2026</span>
+</footer>
+
+<!-- FULL SCREEN MENU -->
+<div class="menu-overlay" id="menuOverlay">
+
+  <div class="menu-top">
+    <!-- <div class="menu-logo">
+      <span style="font-weight:900;color:#734425;font-size:20px;">AK</span>
+    </div> -->
+
+    <button class="close-menu" id="closeMenu" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div>
+    <!-- <div class="menu-label">EXPLORE </div> -->
+
+    <div class="menu-list">
+      <button onclick="openDetail('about')"> My Story</button>
+      <button onclick="openDetail('content')"> Things I Explore</button>
+      <button onclick="openDetail('reels')"> My Creations</button>
+      <button onclick="openDetail('social')"> Find Me Online</button>
+      <button onclick="openDetail('journey')"> My Journey</button>
+      <button onclick="openDetail('connect')"> Connect</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- DETAIL OVERLAY -->
+<div class="detail-overlay" id="detailOverlay">
+
+  <div class="detail-top">
+    <div class="detail-logo" style="display:grid;place-items:center;color:#F8F1E7;font-weight:900;font-size:17px;">AK</div>
+
+    <button class="detail-close" id="closeDetail" aria-label="Close detail">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="detail-content" id="detailContent"></div>
+
+</div>
+
+<script>
+/* =================================
+   MENU
+================================= */
+
+const menuOverlay = document.getElementById("menuOverlay");
+const detailOverlay = document.getElementById("detailOverlay");
+const detailContent = document.getElementById("detailContent");
+
+function lockPage() {
+  document.body.classList.add("locked");
+}
+
+function unlockPage() {
+  document.body.classList.remove("locked");
+}
+
+document.getElementById("openMenu").addEventListener("click", () => {
+  menuOverlay.classList.add("active");
+  lockPage();
+});
+
+function closeMenu() {
+  menuOverlay.classList.remove("active");
+
+  if (!detailOverlay.classList.contains("active")) {
+    unlockPage();
+  }
+}
+
+document.getElementById("closeMenu").addEventListener("click", closeMenu);
+
+
+/* =================================
+   DETAIL PAGES
+================================= */
+
+const pages = {
+  about: `
+    <small>01 / A LITTLE INTRODUCTION</small>
+    <h2>HEY THERE,<br><em>IT'S AMAN.</em></h2>
+    <p>I’m <strong>Aman Kumar</strong> — curious about creativity, technology and the little details that make a digital experience feel special.</p>
+    <p>This space is a collection of things I create, ideas I explore and moments from my journey. From web projects to new experiments, I love learning by making.</p>
+    <a class="primary-btn" href="https://student-amankumar.github.io/aman-digital-space/" target="_blank" rel="noopener">VISIT MY DIGITAL SPACE <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  `,
+  content: `
+    <small>02 / THINGS I LOVE EXPLORING</small>
+    <h2>CURIOUS BY<br><em>NATURE.</em></h2>
+    <p><strong>Creating for the web:</strong> HTML, CSS, JavaScript, responsive design and animations.</p>
+    <p><strong>Exploring data:</strong> Python, Pandas, NumPy, SQL, Excel and Power BI.</p>
+    <p><strong>My creative toolkit:</strong> VS Code, Jupyter Notebook, GSAP and GitHub.</p>
+    <a class="primary-btn" href="https://codepen.io/ydvaman" target="_blank" rel="noopener">EXPLORE MY EXPERIMENTS <i class="fa-brands fa-codepen"></i></a>
+  `,
+  reels: `
+    <small>03 / FROM MY DESK TO THE WEB</small>
+    <h2>MADE WITH<br><em>IMAGINATION.</em></h2>
+    <p>Every project starts with an idea. Here are a few digital creations and experiments from my journey — each one made to learn something new and bring an idea to life.</p>
+    <a class="primary-btn" href="https://student-amankumar.github.io/aman-digital-space/" target="_blank" rel="noopener">TAKE A LOOK <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  `,
+  social: `
+    <small>04 / MY CORNER OF THE INTERNET</small>
+    <h2>AROUND THE<br><em>WEB.</em></h2>
+    <p>Explore my creations, follow along with what I’m learning and connect with me across these platforms.</p>
+    <div class="detail-socials">
+      <a href="https://www.linkedin.com/in/aman-kumar-462a21316/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+      <a href="https://github.com/student-AmanKumar" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+      <a href="https://codepen.io/ydvaman" target="_blank" rel="noopener"><i class="fa-brands fa-codepen"></i> CodePen</a>
+      <a href="https://student-amankumar.github.io/aman-digital-space/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Portfolio</a>
+    </div>
+  `,
+  journey: `
+    <small>05 / THE STORY SO FAR</small>
+    <h2>ALWAYS<br><em>IN THE MAKING.</em></h2>
+    <p><strong>BCA · GCMT Aligarh · 2023–2026</strong></p>
+    <p>My BCA journey at GCMT Aligarh (2023–2026) gave me a space to learn, experiment and discover what I enjoy creating.</p>
+    <p>Along the way, I’ve explored frontend projects, data analytics learning and virtual experiences — and there’s always something new waiting to be tried.</p>
+  `,
+  connect: `
+    <small>06 / SAY HELLO</small>
+    <h2>GOOD THINGS<br><em>START HERE.</em></h2>
+    <p>Have an idea, want to collaborate or just say hello? I’d love to hear from you.</p>
+    <a class="primary-btn" href="https://www.linkedin.com/in/aman-kumar-462a21316/" target="_blank" rel="noopener">SAY HELLO <i class="fa-solid fa-arrow-right"></i></a>
+  `
+};
+
+function openDetail(page) {
+  closeMenu();
+
+  detailContent.innerHTML = pages[page] || pages.about;
+
+  detailOverlay.classList.add("active");
+  lockPage();
+  detailOverlay.scrollTop = 0;
+}
+
+function closeDetail() {
+  detailOverlay.classList.remove("active");
+  unlockPage();
+
+  menuOverlay.classList.add("active");
+}
+
+document.getElementById("closeDetail")
+  .addEventListener("click", closeDetail);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (detailOverlay.classList.contains("active")) {
+      closeDetail();
+    } else {
+      closeMenu();
+    }
+  }
+});
+
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    } else {
+      entry.target.classList.remove("visible");
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  revealObserver.observe(el);
+});
+
+
+/* =================================
+   REELS GROUP SWIPE + MOUSE DRAG
+================================= */
+
+const reelsViewport = document.getElementById("reelsViewport");
+const reelsTrack = document.getElementById("reelsTrack");
+
+let reelIndex = 0;
+let startX = 0;
+let currentX = 0;
+let dragging = false;
+let suppressClick = false;
+let clickResetTimer;
+
+
+/* THREE REELS VISIBLE */
+
+function reelStep() {
+  return reelsViewport.clientWidth;
+}
+
+
+/* MOVE BY GROUP OF THREE */
+
+function goToReel(index) {
+
+  const totalReels = reelsTrack.children.length;
+
+  // Last group also shows three reels
+  const maxIndex = Math.max(0, Math.ceil(totalReels / 3) * 3 - 3);
+
+  reelIndex = Math.max(0, Math.min(index, maxIndex));
+
+  reelsTrack.style.transform =
+    `translate3d(${-reelIndex * (reelStep() / 3)}px, 0, 0)`;
+}
+
+
+/* START TOUCH / MOUSE */
+
+reelsViewport.addEventListener("pointerdown", (e) => {
+
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+
+  dragging = true;
+  startX = e.clientX;
+  currentX = e.clientX;
+
+  reelsViewport.classList.add("dragging");
+
+});
+
+
+/* TRACK DRAG */
+
+reelsViewport.addEventListener("pointermove", (e) => {
+
+  if (!dragging) return;
+
+  currentX = e.clientX;
+
+});
+
+
+/* FINISH SWIPE */
+
+function endReelDrag() {
+
+  if (!dragging) return;
+
+  const difference = currentX - startX;
+
+  dragging = false;
+  reelsViewport.classList.remove("dragging");
+
+  if (Math.abs(difference) > 45) {
+
+    if (difference < 0) {
+      // Next group: 3 reels
+      goToReel(reelIndex + 3);
+    } else {
+      // Previous group: 3 reels
+      goToReel(reelIndex - 3);
+    }
+
+    suppressClick = true;
+
+    clearTimeout(clickResetTimer);
+
+    clickResetTimer = setTimeout(() => {
+      suppressClick = false;
+    }, 500);
+
+  }
+
+}
+
+reelsViewport.addEventListener("pointerup", endReelDrag);
+reelsViewport.addEventListener("pointercancel", endReelDrag);
+
+
+/* STOP LINK CLICK AFTER DRAG */
+
+reelsViewport.addEventListener("click", (e) => {
+
+  if (suppressClick) {
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    suppressClick = false;
+    clearTimeout(clickResetTimer);
+
+  }
+
+}, true);
+
+
+/* RESIZE SUPPORT */
+
+window.addEventListener("resize", () => {
+  goToReel(reelIndex);
+});
+
+
+/* INITIAL POSITION */
+
+goToReel(0);
+
+
+/* =================================
+   OUTSIDE CLICK - RESET TO FIRST 3
+================================= */
+
+document.addEventListener("click", (e) => {
+
+  if (!reelsViewport.contains(e.target)) {
+    goToReel(0);
+  }
+
+});
+
+/* =================================
+   REELS AUTO SLIDE
+================================= */
+
+let reelAutoplayTimer;
+let reelResumeTimer;
+
+function stopReelAutoplay() {
+  clearInterval(reelAutoplayTimer);
+  clearTimeout(reelResumeTimer);
+}
+
+function startReelAutoplay() {
+  stopReelAutoplay();
+
+  reelAutoplayTimer = setInterval(() => {
+
+    const totalReels = reelsTrack.children.length;
+    const maxIndex = Math.max(
+      0,
+      Math.ceil(totalReels / 3) * 3 - 3
+    );
+
+    if (maxIndex === 0) return;
+
+    if (reelIndex >= maxIndex) {
+      goToReel(0);
+    } else {
+      goToReel(reelIndex + 3);
+    }
+
+  }, 3500);
+}
+
+function resumeReelAutoplay() {
+  clearTimeout(reelResumeTimer);
+
+  reelResumeTimer = setTimeout(() => {
+    startReelAutoplay();
+  }, 2500);
+}
+
+// Stop while interacting
+reelsViewport.addEventListener("pointerdown", stopReelAutoplay);
+
+// Resume after swipe / drag
+reelsViewport.addEventListener("pointerup", resumeReelAutoplay);
+reelsViewport.addEventListener("pointercancel", resumeReelAutoplay);
+
+// Pause while mouse is over reels
+reelsViewport.addEventListener("mouseenter", stopReelAutoplay);
+reelsViewport.addEventListener("mouseleave", startReelAutoplay);
+
+// Pause when browser tab is hidden
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopReelAutoplay();
+  } else {
+    startReelAutoplay();
+  }
+});
+
+// Start autoplay
+startReelAutoplay();
+</script>
+
+
+
+<script> 
+  /* AMAN BRAND WORD ROTATION */
+const welcomeWord = document.getElementById("welcomeWord");
+
+if (welcomeWord) {
+  const hindiWords = [
+    "AMAN.",
+    "DEVELOPER.",
+    "DATA ANALYST.",
+    "DIGITAL CREATOR."
+  ];
+
+  let wordIndex = 0;
+
+  setInterval(() => {
+    welcomeWord.classList.add("word-out");
+
+    setTimeout(() => {
+      wordIndex = (wordIndex + 1) % hindiWords.length;
+      welcomeWord.textContent = hindiWords[wordIndex];
+
+      welcomeWord.classList.remove("word-out");
+      welcomeWord.classList.remove("word-in");
+
+      void welcomeWord.offsetWidth;
+
+      welcomeWord.classList.add("word-in");
+    }, 350);
+
+  }, 2200);
+}
+</script>
+
+</body>
+</html>

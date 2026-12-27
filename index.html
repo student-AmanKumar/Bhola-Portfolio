@@ -1215,6 +1215,57 @@ footer strong {
 .social-icons a {
   transition: all .35s ease !important;
 }
+/* MOBILE SOCIAL ICONS - BOLD BRAND STYLE */
+@media (max-width: 768px) {
+
+  .social-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .social-icons a {
+    width: 46px !important;
+    height: 46px !important;
+    border: none !important;
+    border-radius: 50% !important;
+    display: grid !important;
+    place-items: center !important;
+    color: #fff !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 5px 14px rgba(51, 33, 22, .16) !important;
+    transition: transform .3s ease, box-shadow .3s ease !important;
+  }
+
+  /* Instagram */
+  .social-icons a:has(.fa-instagram) {
+    background: linear-gradient(135deg, #FCAF45, #F77737, #E1306C, #833AB4) !important;
+  }
+
+  /* YouTube */
+  .social-icons a:has(.fa-youtube) {
+    background: #FF0000 !important;
+  }
+
+  /* Facebook */
+  .social-icons a:has(.fa-facebook-f) {
+    background: #1877F2 !important;
+  }
+
+  /* Linktree */
+  .social-icons a.linktree-social {
+    background: #43E660 !important;
+    color: #102D17 !important;
+  }
+
+  .social-icons a:hover,
+  .social-icons a:active {
+    transform: scale(1.12) translateY(-3px) !important;
+    box-shadow: 0 8px 18px rgba(51, 33, 22, .22) !important;
+  }
+}
 </style>
 </head>
 

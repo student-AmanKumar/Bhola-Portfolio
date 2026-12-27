@@ -1162,6 +1162,82 @@ footer strong {
     display: inline-flex;
   }
 }
+/* =================================
+   SOCIAL MEDIA BRAND COLORS
+================================= */
+
+/* Instagram */
+.detail-socials a[href*="instagram.com"] {
+  border-color: #E1306C;
+  color: #C13584;
+}
+
+.detail-socials a[href*="instagram.com"]:hover {
+  background: linear-gradient(
+    115deg,
+    #FCAF45,
+    #F77737,
+    #E1306C,
+    #C13584,
+    #833AB4
+  );
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(193,53,132,.2);
+}
+
+/* YouTube */
+.detail-socials a[href*="youtube.com"] {
+  border-color: #FF0033;
+  color: #FF0033;
+}
+
+.detail-socials a[href*="youtube.com"]:hover {
+  background: #FF0033;
+  border-color: #FF0033;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(255,0,51,.2);
+}
+
+/* Facebook */
+.detail-socials a[href*="facebook.com"] {
+  border-color: #1877F2;
+  color: #1877F2;
+}
+
+.detail-socials a[href*="facebook.com"]:hover {
+  background: #1877F2;
+  border-color: #1877F2;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(24,119,242,.2);
+}
+
+/* Linktree */
+.detail-socials .linktree-detail {
+  border-color: #43E660;
+  color: #168B35;
+}
+
+.detail-socials .linktree-detail:hover {
+  background: #43E660;
+  border-color: #43E660;
+  color: #102D17;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(67,230,96,.2);
+}
+
+/* Smooth brand button animation */
+.detail-socials a {
+  transition:
+    transform .4s cubic-bezier(.22,1,.36,1),
+    background .35s ease,
+    color .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
 </style>
 </head>
 
@@ -1896,7 +1972,70 @@ document.addEventListener("click", (e) => {
 
 });
 
+/* =================================
+   REELS AUTO SLIDE
+================================= */
 
+let reelAutoplayTimer;
+let reelResumeTimer;
+
+function stopReelAutoplay() {
+  clearInterval(reelAutoplayTimer);
+  clearTimeout(reelResumeTimer);
+}
+
+function startReelAutoplay() {
+  stopReelAutoplay();
+
+  reelAutoplayTimer = setInterval(() => {
+
+    const totalReels = reelsTrack.children.length;
+    const maxIndex = Math.max(
+      0,
+      Math.ceil(totalReels / 3) * 3 - 3
+    );
+
+    if (maxIndex === 0) return;
+
+    if (reelIndex >= maxIndex) {
+      goToReel(0);
+    } else {
+      goToReel(reelIndex + 3);
+    }
+
+  }, 3500);
+}
+
+function resumeReelAutoplay() {
+  clearTimeout(reelResumeTimer);
+
+  reelResumeTimer = setTimeout(() => {
+    startReelAutoplay();
+  }, 2500);
+}
+
+// Stop while interacting
+reelsViewport.addEventListener("pointerdown", stopReelAutoplay);
+
+// Resume after swipe / drag
+reelsViewport.addEventListener("pointerup", resumeReelAutoplay);
+reelsViewport.addEventListener("pointercancel", resumeReelAutoplay);
+
+// Pause while mouse is over reels
+reelsViewport.addEventListener("mouseenter", stopReelAutoplay);
+reelsViewport.addEventListener("mouseleave", startReelAutoplay);
+
+// Pause when browser tab is hidden
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopReelAutoplay();
+  } else {
+    startReelAutoplay();
+  }
+});
+
+// Start autoplay
+startReelAutoplay();
 </script>
 
 <style>

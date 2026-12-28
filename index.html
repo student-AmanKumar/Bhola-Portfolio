@@ -666,7 +666,7 @@ a { text-decoration:none; color:inherit; }
 }
 
 .menu-list button::after {
-  content:"↗";
+  /* content:"↗";  */
   position:absolute;
   right:17px;
   top:50%;
@@ -1371,7 +1371,682 @@ border-color: #D8BDA6 !important;
 .nav-linktree {
   animation: cycleRideIn 4.5s cubic-bezier(.16, 1, .3, 1) both;
 }
+/* IPHONE TITANIUM REELS */
 
+.iphone-reels-section {
+  width: 100%;
+  margin-top: 42px;
+  overflow: hidden;
+}
+
+.iphone-reels-heading {
+  margin-bottom: 22px;
+}
+
+.iphone-reels-heading span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9b8877;
+  font-weight: 700;
+}
+
+.iphone-reels-heading h3 {
+  margin: 6px 0;
+  color: #734425;
+  font-size: 27px;
+}
+
+.iphone-reels-heading h3 em {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.iphone-reels-window {
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 5px 28px;
+}
+
+.iphone-reels-track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+  width: max-content;
+  animation: iphoneReelSlide 22s linear infinite;
+}
+
+.iphone-reels-window:hover .iphone-reels-track {
+  animation-play-state: paused;
+}
+
+.iphone-reel {
+  display: block;
+  width: 178px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+/* TITANIUM BODY */
+
+.iphone-body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 19;
+  padding: 6px;
+  border-radius: 35px;
+
+  background: linear-gradient(
+    125deg,
+    #fdfdfd 0%,
+    #c9cdd0 12%,
+    #f6f6f5 30%,
+    #b8bdc1 55%,
+    #f4f4f2 78%,
+    #aeb3b7 100%
+  );
+
+  border: 1px solid #b8bdc1;
+
+  box-shadow:
+    0 0 0 1px #ffffff,
+    0 14px 30px rgba(45,35,25,.19),
+    inset 0 0 3px rgba(255,255,255,.9);
+
+  transition:
+    transform .5s cubic-bezier(.2,.8,.2,1),
+    box-shadow .5s ease;
+}
+
+.iphone-reel:hover .iphone-body {
+  transform: translateY(-9px) rotate(-1deg);
+  box-shadow:
+    0 22px 38px rgba(45,35,25,.22),
+    inset 0 0 3px white;
+}
+
+/* SIDE BUTTON */
+
+.iphone-button {
+  position: absolute;
+  width: 3px;
+  height: 48px;
+  right: -4px;
+  top: 100px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg,#858b8f,#e7e9e9);
+}
+
+/* DISPLAY */
+
+.iphone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 29px;
+  background: #171717;
+  border: 1px solid rgba(0,0,0,.15);
+}
+
+.iphone-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DYNAMIC ISLAND */
+
+.iphone-island {
+  position: absolute;
+  z-index: 2;
+  width: 67px;
+  height: 19px;
+  border-radius: 20px;
+  background: #080808;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+
+/* PLAY OVERLAY */
+
+.iphone-screen-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 23px;
+  opacity: .85;
+  text-shadow: 0 2px 12px rgba(0,0,0,.4);
+  transition: opacity .3s ease;
+}
+
+.iphone-reel:hover .iphone-screen-play {
+  opacity: 1;
+}
+
+/* AUTO SLIDE */
+
+@keyframes iphoneReelSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 15px));
+  }
+}
+
+@media(max-width:600px) {
+  .iphone-reel {
+    width: 155px;
+  }
+
+  .iphone-reels-track {
+    gap: 23px;
+    animation-duration: 18s;
+  }
+
+  .iphone-body {
+    border-radius: 31px;
+  }
+
+  .iphone-screen {
+    border-radius: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .iphone-reels-track {
+    animation: none;
+  }
+}
+.iphone-reel {
+  width: 165px;
+}
+
+.iphone-body {
+  aspect-ratio: 9 / 16.5;
+  border-radius: 32px;
+}
+
+.iphone-screen {
+  border-radius: 26px;
+}
+
+@media(max-width:600px) {
+  .iphone-reel {
+    width: 145px;
+  }
+
+  .iphone-body {
+    aspect-ratio: 9 / 16.5;
+    border-radius: 29px;
+  }
+
+  .iphone-screen {
+    border-radius: 23px;
+  }
+}
+.iphone-body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16.5;
+  padding: 6px;
+  border-radius: 32px;
+
+  background: linear-gradient(
+    125deg,
+    #fdfdfd 0%,
+    #c9cdd0 12%,
+    #f6f6f5 30%,
+    #b8bdc1 55%,
+    #f4f4f2 78%,
+    #aeb3b7 100%
+  );
+
+  border: 1px solid #b8bdc1;
+  box-shadow: none;
+  transition: transform .4s ease;
+}
+
+.iphone-reel:hover .iphone-body {
+  transform: translateY(-6px);
+  box-shadow: none;
+}
+.more-videos-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.more-videos-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 24px;
+
+  border: 1px solid #734425;
+  border-radius: 50px;
+
+  color: #734425;
+  background: transparent;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  text-decoration: none;
+  transition: all .35s ease;
+}
+
+.more-videos-btn:hover {
+  background: #734425;
+  color: #F8F1E7;
+  transform: translateY(-3px);
+}
+
+.more-videos-btn i {
+  font-size: 11px;
+  transition: transform .3s ease;
+}
+
+.more-videos-btn:hover i {
+  transform: translate(3px, -3px);
+}
+/* connect page */
+
+.contact-3d-wrap {
+  perspective: 1100px;
+  margin: 42px 0 25px;
+  padding: 10px 5px 25px;
+}
+
+.contact-3d-form {
+  position: relative;
+  padding: 28px 23px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffaf1, #f1e4d3 55%, #e8d5bf);
+  border: 1px solid rgba(115,68,37,.25);
+  box-shadow:
+    0 18px 0 -8px #c8a77e,
+    0 25px 45px rgba(75,45,25,.13),
+    inset 0 1px 0 #fff;
+  transform: rotateX(2deg);
+  transform-style: preserve-3d;
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.contact-3d-form:hover {
+  transform: rotateX(0deg) translateY(-4px);
+  box-shadow:
+    0 18px 0 -8px #c8a77e,
+    0 32px 50px rgba(75,45,25,.17),
+    inset 0 1px 0 #fff;
+}
+
+.contact-form-heading {
+  margin-bottom: 25px;
+}
+
+.contact-form-heading span {
+  color: #a18465;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.contact-form-heading h3 {
+  color: #734425;
+  font-size: 27px;
+  margin: 8px 0 3px;
+}
+
+.contact-form-heading h3 em {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.contact-form-heading p {
+  color: #88786a;
+  font-size: 12px;
+  margin: 0;
+}
+
+.contact-field {
+  margin-bottom: 17px;
+}
+
+.contact-field label {
+  display: block;
+  color: #805b3d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin-bottom: 8px;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid rgba(115,68,37,.2);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255,255,255,.68);
+  color: #49301f;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  box-shadow: inset 0 2px 5px rgba(80,45,20,.04);
+  transition: all .3s ease;
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: #a8794b;
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px rgba(184,148,86,.15),
+              0 5px 15px rgba(115,68,37,.08);
+  transform: translateY(-2px);
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: #b3a08d;
+}
+
+.contact-field input[type="file"] {
+  padding: 12px;
+  cursor: pointer;
+}
+
+.contact-field input[type="file"]::file-selector-button {
+  border: 0;
+  border-radius: 30px;
+  background: #734425;
+  color: #fff8ed;
+  padding: 9px 13px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.contact-upload-note {
+  display: block;
+  color: #947c66;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 9px;
+}
+
+.contact-image-preview img {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 12px;
+  border: 2px solid #b89456;
+}
+
+.contact-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+  color: #75583e;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.contact-confirm input {
+  accent-color: #734425;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.contact-confirm span {
+  flex: 1;
+}
+
+.contact-submit-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px;
+  border: 0;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #865832, #60391f);
+  color: #fff8ed;
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  cursor: pointer;
+  box-shadow: 0 7px 0 #432817,
+              0 12px 20px rgba(80,45,20,.17);
+  transition: all .25s ease;
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 #432817,
+              0 16px 24px rgba(80,45,20,.2);
+}
+
+.contact-submit-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #432817;
+}
+
+.contact-form-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(115,68,37,.15);
+  color: #9b8066;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.contact-form-bottom i {
+  color: #a77a53;
+}
+
+@media(max-width:600px) {
+  .contact-3d-wrap {
+    margin-top: 32px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .contact-3d-form {
+    padding: 24px 17px;
+  }
+
+  .contact-form-heading h3 {
+    font-size: 24px;
+  }
+}
+.connect-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0 18px;
+}
+
+.connect-social-icons a {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid rgba(115,68,37,.3);
+
+  color: #734425;
+  background: rgba(255,255,255,.35);
+
+  font-size: 17px;
+  text-decoration: none;
+
+  transition: all .35s ease;
+}
+
+.connect-social-icons a:hover {
+  color: #F8F1E7;
+  background: #734425;
+  border-color: #734425;
+  transform: translateY(-5px) rotate(-6deg);
+  box-shadow: 0 7px 15px rgba(115,68,37,.18);
+}
+
+@media(max-width:600px) {
+  .connect-social-icons a {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+/* journey page */
+
+/* JOURNEY HEADING */
+
+.journey h2 {
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.5px;
+  color: #734425;
+  text-shadow: 1px 2px 0 rgba(184,148,86,.13);
+}
+
+.journey h2 em {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  color: #734425;
+}
+
+/* JOURNEY CONTENT */
+
+.journey p {
+  max-width: 500px;
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.85;
+  color: #796858;
+}
+
+/* VISIT BUTTON */
+
+.journey-visit-btn {
+  display: table;
+  margin-top: 22px;
+  padding: 12px 23px;
+  border-radius: 50px;
+  background: #734425;
+  color: #F8F1E7;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  box-shadow: 0 5px 0 #4d2d1b,
+              0 9px 18px rgba(115,68,37,.15);
+  transition: .35s ease;
+}
+
+.journey-visit-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 #4d2d1b,
+              0 14px 22px rgba(115,68,37,.2);
+}
+
+.journey-visit-btn i {
+  margin-left: 9px;
+  transition: transform .3s ease;
+}
+
+.journey-visit-btn:hover i {
+  transform: translateX(5px);
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .journey h2 {
+    font-size: 26px;
+  }
+
+  .journey p {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+}
+/* update h1 */
+.hero h1 {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 0.88;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: #B89456;
+}
+
+.hero-name-word {
+  display: block;
+  opacity: 0;
+  animation: wordReveal 0.9s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: var(--delay);
+}
+
+.hero-name-word.from-left {
+  --start-x: -75px;
+}
+
+.hero-name-word.from-center {
+  --start-x: 0px;
+}
+
+.hero-name-word.from-right {
+  --start-x: 75px;
+}
+
+@keyframes wordReveal {
+  from {
+    opacity: 0;
+    transform: translateX(var(--start-x)) scale(.92);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+.hero-name-word {
+  display: block;
+  opacity: 0;
+  animation: wordReveal 1.6s cubic-bezier(.16, 1, .3, 1) forwards;
+  animation-delay: var(--delay);
+}
 </style>
 </head>
 
@@ -1767,11 +2442,11 @@ border-color: #D8BDA6 !important;
 
     <div class="menu-list">
       <button onclick="openDetail('about')"> About Me</button>
-      <button onclick="openDetail('content')"> My Content</button>
+      <!-- <button onclick="openDetail('content')"> My Content</button> -->
       <button onclick="openDetail('reels')"> Recent Reels</button>
-      <button onclick="openDetail('social')"> Social Media</button>
+      <!-- <button onclick="openDetail('social')"> Social Media</button> -->
       <button onclick="openDetail('journey')"> My Journey</button>
-      <button onclick="openDetail('connect')"> Connect</button>
+      <button onclick="openDetail('connect')"> Contact</button>
     </div>
   </div>
 
@@ -1868,6 +2543,120 @@ const pages = {
     <a class="primary-btn" href="https://www.instagram.com/bhola.yadav.bhamori/" target="_blank" rel="noopener">
       WATCH ON INSTAGRAM <i class="fa-solid fa-arrow-up-right-from-square"></i>
     </a>
+    <!-- IPHONE REELS SHOWCASE -->
+<div class="iphone-reels-section">
+
+  <div class="iphone-reels-heading">
+    <span>MY CREATIVE WORLD</span>
+    <h3>WATCH MY <em>REELS.</em></h3>
+  </div>
+
+  <div class="iphone-reels-window">
+    <div class="iphone-reels-track">
+
+      <a href="YOUR_REEL_LINK_1" target="_blank" class="iphone-reel">
+        <div class="iphone-body">
+          <div class="iphone-button"></div>
+          <div class="iphone-screen">
+            <img src="imgs/reel1.png" alt="Reel 1">
+            <div class="iphone-island"></div>
+            <div class="iphone-screen-play">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="YOUR_REEL_LINK_2" target="_blank" class="iphone-reel">
+        <div class="iphone-body">
+          <div class="iphone-button"></div>
+          <div class="iphone-screen">
+            <img src="imgs/reel2.png" alt="Reel 2">
+            <div class="iphone-island"></div>
+            <div class="iphone-screen-play">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="YOUR_REEL_LINK_3" target="_blank" class="iphone-reel">
+        <div class="iphone-body">
+          <div class="iphone-button"></div>
+          <div class="iphone-screen">
+            <img src="imgs/reel3.png" alt="Reel 3">
+            <div class="iphone-island"></div>
+            <div class="iphone-screen-play">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+       <a href="YOUR_REEL_LINK_3" target="_blank" class="iphone-reel">
+        <div class="iphone-body">
+          <div class="iphone-button"></div>
+          <div class="iphone-screen">
+            <img src="imgs/reel3.png" alt="Reel 3">
+            <div class="iphone-island"></div>
+            <div class="iphone-screen-play">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+       <a href="YOUR_REEL_LINK_3" target="_blank" class="iphone-reel">
+        <div class="iphone-body">
+          <div class="iphone-button"></div>
+          <div class="iphone-screen">
+            <img src="imgs/reel3.png" alt="Reel 3">
+            <div class="iphone-island"></div>
+            <div class="iphone-screen-play">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+       <a href="YOUR_REEL_LINK_3" target="_blank" class="iphone-reel">
+        <div class="iphone-body">
+          <div class="iphone-button"></div>
+          <div class="iphone-screen">
+            <img src="imgs/reel3.png" alt="Reel 3">
+            <div class="iphone-island"></div>
+            <div class="iphone-screen-play">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+       <a href="YOUR_REEL_LINK_3" target="_blank" class="iphone-reel">
+        <div class="iphone-body">
+          <div class="iphone-button"></div>
+          <div class="iphone-screen">
+            <img src="imgs/reel3.png" alt="Reel 3">
+            <div class="iphone-island"></div>
+            <div class="iphone-screen-play">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="more-videos-wrap">
+  <a href="YOUR_MORE_VIDEOS_LINK"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="more-videos-btn">
+
+    <span>EXPLORE MORE </span>
+    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+  </a>
+</div>
+
+</div>
   `,
 
   social: `
@@ -1896,26 +2685,123 @@ const pages = {
     </div>
   `,
 
-  journey: `
-    <small>05 / MY JOURNEY</small>
-    <h2>EVERY STEP.<br><em>A NEW STORY.</em></h2>
-    <p>
-      Every journey has its own experiences and memories.
-      This space represents the story that continues to unfold.
-    </p>
-  `,
+ 
+journey: `
+  <small>05 / MY JOURNEY</small>
+  <h2>A JOURNEY<br><em>BEYOND WORDS.</em></h2>
 
-  connect: `
-    <small>06 / CONNECT WITH ME</small>
-    <h2>LET'S<br><em>CONNECT.</em></h2>
-    <p>
-      For connections, conversations or collaborations,
-      reach out through my Instagram profile.
-    </p>
-    <a class="primary-btn" href="https://www.instagram.com/bhola.yadav.bhamori/" target="_blank" rel="noopener">
-      SAY HELLO <i class="fa-solid fa-arrow-right"></i>
-    </a>
-  `
+  <p>
+    Some journeys are too special to be explained in words.
+    They hold memories, emotions, struggles, happiness and
+    moments that will always stay close to the heart.
+    This is not just a story, it's a feeling I'll carry forever.
+  </p>
+
+  <a href="YOUR_JOURNEY_LINK" class="primary-btn journey-visit-btn">
+    VISIT MY JOURNEY <i class="fa-solid fa-arrow-right"></i>
+  </a>
+`,
+
+ 
+connect: `
+  <small>06 / CONNECT WITH ME</small>
+  <h2>LET'S<br><em>CONNECT.</em></h2>
+  <div class="connect-social-icons">
+  <a href="YOUR_INSTAGRAM_LINK" target="_blank"
+     rel="noopener noreferrer" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a href="YOUR_YOUTUBE_LINK" target="_blank"
+     rel="noopener noreferrer" aria-label="YouTube">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+
+  <a href="YOUR_FACEBOOK_LINK" target="_blank"
+     rel="noopener noreferrer" aria-label="Facebook">
+    <i class="fa-brands fa-facebook-f"></i>
+  </a>
+</div>
+
+  <p>
+    For connections, conversations or collaborations,
+    reach out through my Instagram profile.
+  </p>
+  <a class="primary-btn" href="https://www.instagram.com/bhola.yadav.bhamori/" target="_blank" rel="noopener">
+    SAY HELLO <i class="fa-solid fa-arrow-right"></i>
+  </a>
+
+  <div class="contact-3d-wrap">
+    <form class="contact-3d-form"
+          action="YOUR_UPLOAD_ENDPOINT"
+          method="POST"
+          enctype="multipart/form-data">
+
+      <div class="contact-form-heading">
+        <span>LET'S START A CONVERSATION</span>
+        <h3>Share Your <em>Details.</em></h3>
+        <p>Please provide your original and valid information.</p>
+      </div>
+
+      <div class="contact-field">
+        <label for="contactName">YOUR NAME *</label>
+        <input id="contactName" type="text" name="name"
+               placeholder="Enter your real name" required>
+      </div>
+
+      <div class="contact-field">
+        <label for="instagramProfile">INSTAGRAM PROFILE LINK *</label>
+        <input id="instagramProfile" type="url" name="instagram"
+               placeholder="https://www.instagram.com/username/"
+               pattern="https://(www\.)?instagram\.com/.*"
+               title="Enter a valid Instagram profile URL"
+               required>
+      </div>
+
+      <div class="contact-field">
+        <label for="contactImage">UPLOAD YOUR ORIGINAL PHOTO *</label>
+        <input id="contactImage" type="file" name="photo"
+               accept="image/jpeg,image/png,image/webp"
+               required>
+        <small class="contact-upload-note">
+          Only original and valid photos are accepted.
+          Fake, unrelated or misleading images should not be submitted.
+          Maximum file size: 5 MB.
+        </small>
+        <div id="contactImagePreview" class="contact-image-preview"></div>
+      </div>
+
+      <div class="contact-field">
+        <label for="contactMessage">YOUR MESSAGE *</label>
+        <textarea id="contactMessage" name="message"
+                  placeholder="Write something about yourself..."
+                  rows="4" required></textarea>
+      </div>
+
+      <label class="contact-confirm">
+        <input type="checkbox" name="original_confirmation"
+               value="I confirm my details and photo are original and valid."
+               required>
+        <span>
+          I confirm that my Instagram profile and uploaded photo
+          are original, genuine and valid.
+        </span>
+      </label>
+
+      <button type="submit" class="contact-submit-btn">
+        SUBMIT DETAILS
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <div class="contact-form-bottom">
+        <span>ORIGINAL DETAILS ONLY</span>
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+
+    </form>
+  </div>
+`,
+
 };
 
 function openDetail(page) {
@@ -2217,6 +3103,70 @@ if (welcomeWord) {
     }, 350);
 
   }, 2200);
+}
+
+// img ke liye 
+const contactImage = document.getElementById("contactImage");
+const contactPreview = document.getElementById("contactImagePreview");
+
+if (contactImage && contactPreview) {
+  contactImage.addEventListener("change", function () {
+    contactPreview.innerHTML = "";
+
+    const file = this.files[0];
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      alert("Please upload a JPG, PNG or WEBP image.");
+      this.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Image size must be under 5 MB.");
+      this.value = "";
+      return;
+    }
+
+    const preview = document.createElement("img");
+    preview.src = URL.createObjectURL(file);
+    preview.alt = "Selected photo preview";
+    contactPreview.appendChild(preview);
+  });
+}
+// update h1
+const heroTitle = document.querySelector(".hero h1");
+
+if (heroTitle && !heroTitle.dataset.animated) {
+  const words = [];
+
+  heroTitle.childNodes.forEach(node => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      node.textContent.trim().split(/\s+/).filter(Boolean).forEach(word => {
+        const span = document.createElement("span");
+        span.className = "hero-name-word";
+        span.textContent = word;
+        words.push(span);
+      });
+    }
+
+    if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "EM") {
+      const span = document.createElement("span");
+      span.className = "hero-name-word";
+      span.appendChild(node.cloneNode(true));
+      words.push(span);
+    }
+  });
+
+  heroTitle.replaceChildren(...words);
+  heroTitle.dataset.animated = "true";
+
+  words.forEach((word, index) => {
+    word.style.setProperty("--delay", `${index * 0.8}s`);
+    word.classList.add(
+      ["from-left", "from-center", "from-right"][index]
+    );
+  });
 }
 </script>
 
